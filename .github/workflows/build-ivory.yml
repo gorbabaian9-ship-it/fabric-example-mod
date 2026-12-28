@@ -28,6 +28,9 @@ jobs:
           gradle-version: '9.9.4'
       - name: Extract project
         run: unzip -q ivory-client-26.3-source.zip -d source
+      - name: Apply Minecraft 26.3 HUD compatibility fix
+        working-directory: source/ivory-client-26.3
+        run: sed -i '/client\.options\.hideGui/d' src/client/java/dev/ivory/client/hud/IvoryHud.java
       - name: Build mod
         working-directory: source/ivory-client-26.3
         run: gradle --no-daemon --no-configuration-cache build
