@@ -6,6 +6,7 @@ on:
     paths:
       - 'ivory-client-26.3-source.zip'
       - '.github/workflows/build-ivory.yml'
+      - 'README.md'
 
 permissions:
   contents: read
